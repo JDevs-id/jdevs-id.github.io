@@ -1,0 +1,110 @@
+/* Small, deliberate motion inspired by the reference portfolio. */
+html.motion-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity .68s cubic-bezier(.2, .75, .25, 1),
+    transform .68s cubic-bezier(.2, .75, .25, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.motion-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.desktop-nav a:not(.nav-contact) {
+  position: relative;
+  transition: color .2s ease;
+}
+
+.desktop-nav a:not(.nav-contact)::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -5px;
+  height: 1px;
+  background: var(--accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .22s ease;
+}
+
+.desktop-nav a:not(.nav-contact):hover::after,
+.desktop-nav a:not(.nav-contact):focus-visible::after { transform: scaleX(1); }
+html[dir="rtl"] .desktop-nav a:not(.nav-contact)::after { transform-origin: right center; }
+
+.mobile-nav a,
+.languages a,
+.social-links a,
+.copy-email,
+.fold>summary {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.button,
+.theme-button,
+.menu-button { transition: transform .22s ease, background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.text-link { transition: color .2s ease, gap .2s ease; }
+
+.button .arrow,
+.button>svg { transition: translate .2s ease; }
+.button:hover .arrow,
+.button:hover>svg { translate: 3px 0; }
+html[dir="rtl"] .button:hover .arrow,
+html[dir="rtl"] .button:hover>svg { translate: -3px 0; }
+
+.profile::before { animation: profile-orbit 8s ease-in-out infinite; }
+@keyframes profile-orbit {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-7px, 8px, 0) rotate(5deg); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card,
+  .skill-card,
+  .education-box {
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+  }
+
+  .project-card:hover,
+  .skill-card:hover,
+  .education-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgb(18 47 36 / 10%);
+  }
+
+  html.motion-ready .reveal.is-visible.project-card:hover,
+  html.motion-ready .reveal.is-visible.skill-card:hover,
+  html.motion-ready .reveal.is-visible.education-box:hover {
+    transform: translateY(-4px);
+  }
+
+  .button:hover,
+  .theme-button:hover,
+  .menu-button:hover { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  html.motion-ready .reveal,
+  html.motion-ready .reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .project-card:hover,
+  .skill-card:hover,
+  .education-box:hover,
+  .button:hover,
+  .theme-button:hover,
+  .menu-button:hover { transform: none !important; }
+}
