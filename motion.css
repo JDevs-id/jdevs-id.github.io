@@ -60,6 +60,40 @@ html[dir="rtl"] .button:hover>svg { translate: -3px 0; }
   50% { transform: translate3d(-7px, 8px, 0) rotate(5deg); }
 }
 
+.avatar-ring-one { animation: scene-orbit 26s linear infinite; }
+.avatar-ring-two { animation: scene-orbit-reverse 31s linear infinite; }
+.avatar-glow { animation: scene-breathe 5.5s ease-in-out infinite; }
+.avatar-mark { animation: scene-float 6.5s ease-in-out infinite; }
+.orbit-dot-one { animation: scene-pulse 2.8s ease-in-out infinite; }
+.orbit-dot-two { animation: scene-pulse 3.6s ease-in-out infinite reverse; }
+.floating-note { animation: note-float 6s ease-in-out infinite; }
+.note-bottom { animation-delay: -2.7s; }
+
+@keyframes scene-orbit {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(336deg); }
+}
+@keyframes scene-orbit-reverse {
+  from { transform: rotate(34deg); }
+  to { transform: rotate(-326deg); }
+}
+@keyframes scene-breathe {
+  0%, 100% { opacity: .55; scale: .92; }
+  50% { opacity: 1; scale: 1.08; }
+}
+@keyframes scene-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes scene-pulse {
+  0%, 100% { scale: .85; opacity: .7; }
+  50% { scale: 1.25; opacity: 1; }
+}
+@keyframes note-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card,
   .skill-card,
